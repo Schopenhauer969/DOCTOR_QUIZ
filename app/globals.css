@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 252;
+  --surface: 255 255 255;
+  --ink: 20 22 38;
+  --muted: 100 106 130;
+  --line: 20 22 38;
+  --good: 16 160 110;
+  --bad: 224 62 82;
+}
+.dark {
+  --bg: 7 9 19;
+  --surface: 20 23 42;
+  --ink: 238 240 252;
+  --muted: 150 158 188;
+  --line: 255 255 255;
+  --good: 52 211 153;
+  --bad: 251 113 133;
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+html.dark { color-scheme: dark; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-3xl border border-line/10 bg-surface/70 shadow-card backdrop-blur-xl;
+  }
+  .glass-soft {
+    @apply rounded-2xl border border-line/10 bg-surface/50 backdrop-blur-md;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold
+      transition-[transform,box-shadow,background-color,opacity] duration-200 focus-visible:outline-none
+      focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-violet-500 via-violet-600 to-fuchsia-600 text-white
+      shadow-[0_10px_30px_-10px_rgb(139_92_246/0.8)] hover:shadow-[0_14px_36px_-10px_rgb(139_92_246/0.95)]
+      active:scale-[0.97];
+  }
+  .btn-ghost {
+    @apply btn border border-line/15 bg-surface/60 text-ink hover:bg-surface active:scale-[0.97];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+}
+
+.font-display { font-variation-settings: "SOFT" 60, "WONK" 0; }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.25) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--line) / 0.2); border-radius: 999px; }
+
+::selection { background: rgb(139 92 246 / 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
